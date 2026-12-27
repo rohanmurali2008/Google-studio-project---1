@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">ForgeCrew</string>
+    <string name="studio_tagline">Multi-Agent 3D Game Studio</string>
+    <string name="auth_headline">Command an AI crew.\nBuild 3D worlds.</string>
+    <string name="auth_subtitle">Connect Director, World Architect, Physics, Shader, and QA agents to collaborate live and generate playable 3D game scenes synced to your studio.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_crew">Crew</string>
+    <string name="nav_viewport">3D View</string>
+    <string name="nav_specs">Specs</string>
+    <string name="cd_hero_banner">Futuristic 3D game studio scene with orbiting AI agent nodes</string>
+    <string name="cd_empty_forge">Empty 3D blueprint grid with waiting AI agent spheres</string>
+    <string name="cd_sign_out">Sign out</string>
+    <string name="cd_delete_project">Delete project</string>
+    <string name="cd_new_project">New 3D Game</string>
+    <string name="cd_launch_crew">Launch Crew</string>
+    <string name="cd_play_mode">Play Mode</string>
+    <string name="cd_orbit_mode">Orbit Mode</string>
+    <string name="cd_wireframe_toggle">Toggle wireframe</string>
+    <string name="cd_grid_toggle">Toggle grid</string>
+    <string name="cd_reset_camera">Reset camera</string>
+    <string name="cd_copy_script">Copy script</string>
+    <string name="empty_projects_title">Your forge is ready</string>
+    <string name="empty_projects_body">Launch your AI agent crew with a game concept to design a playable 3D scene, mechanics, shaders, and QA report.</string>
+    <string name="new_project_cta">Create 3D Game</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

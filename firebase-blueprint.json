@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "GameProject": {
+      "title": "GameProject",
+      "description": "A user-owned 3D game project generated and refined by a connected crew of AI agents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the project owner." },
+        "title": { "type": "string", "description": "Game title (1..80 chars)." },
+        "prompt": { "type": "string", "description": "Initial game concept prompt (1..600 chars)." },
+        "genre": { "type": "string", "description": "Game genre label (1..40 chars)." },
+        "status": { "type": "string", "enum": ["draft", "building", "ready", "error"], "description": "Pipeline status." },
+        "pipelineMode": { "type": "string", "enum": ["relay", "critic", "fast"], "description": "Agent orchestration mode." },
+        "activeAgents": { "type": "array", "description": "Enabled agent IDs (max 5)." },
+        "directorSummary": { "type": "string", "description": "Creative brief from Director agent." },
+        "coreLoop": { "type": "string", "description": "Core gameplay loop description." },
+        "winCondition": { "type": "string", "description": "Objective or win condition." },
+        "cameraStyle": { "type": "string", "description": "Camera style notes." },
+        "skyColor": { "type": "string", "description": "Hex sky background color." },
+        "groundColor": { "type": "string", "description": "Hex ground plane color." },
+        "gridColor": { "type": "string", "description": "Hex blueprint grid color." },
+        "fogColor": { "type": "string", "description": "Hex distance fog color." },
+        "accentColor": { "type": "string", "description": "Hex primary accent color." },
+        "gravity": { "type": "number", "description": "Physics gravity value." },
+        "moveSpeed": { "type": "number", "description": "Player horizontal speed." },
+        "jumpForce": { "type": "number", "description": "Player jump impulse." },
+        "scorePerItem": { "type": "integer", "description": "Points per collectible." },
+        "controlsSummary": { "type": "string", "description": "Control guide text." },
+        "hudObjective": { "type": "string", "description": "Short HUD objective label." },
+        "kotlinScript": { "type": "string", "description": "Generated Kotlin gameplay logic snippet." },
+        "lightingRig": { "type": "string", "description": "Shader and lighting configuration notes." },
+        "musicMood": { "type": "string", "description": "Audio ambience and music mood." },
+        "sfxNotes": { "type": "string", "description": "Sound effects specification." },
+        "qaScore": { "type": "integer", "description": "QA Critic playability score 0..100." },
+        "qaSummary": { "type": "string", "description": "QA Critic review summary." },
+        "qaTips": { "type": "array", "description": "Up to 8 actionable polish suggestions." },
+        "entityCount": { "type": "integer", "description": "Cached number of 3D entities." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "prompt", "genre", "status", "pipelineMode", "activeAgents", "skyColor", "groundColor", "gridColor", "fogColor", "accentColor", "gravity", "moveSpeed", "jumpForce", "scorePerItem", "qaScore", "entityCount", "createdAt", "updatedAt"]
+    },
+    "SceneEntity": {
+      "title": "SceneEntity",
+      "description": "A single 3D primitive mesh inside a game project's scene graph.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "name": { "type": "string", "description": "Entity display name." },
+        "shape": { "type": "string", "enum": ["cube", "platform", "cylinder", "sphere", "pyramid", "ring", "crystal", "arch"], "description": "3D geometry primitive." },
+        "role": { "type": "string", "enum": ["player", "terrain", "obstacle", "collectible", "landmark", "enemy", "goal"], "description": "Gameplay role." },
+        "motion": { "type": "string", "enum": ["static", "float", "spin", "patrol", "pulse"], "description": "Procedural animation type." },
+        "x": { "type": "number", "description": "World X position." },
+        "y": { "type": "number", "description": "World Y position." },
+        "z": { "type": "number", "description": "World Z position." },
+        "scaleX": { "type": "number", "description": "X scale factor." },
+        "scaleY": { "type": "number", "description": "Y scale factor." },
+        "scaleZ": { "type": "number", "description": "Z scale factor." },
+        "rotY": { "type": "number", "description": "Y-axis rotation in degrees." },
+        "colorHex": { "type": "string", "description": "Surface color hex string." },
+        "emissive": { "type": "boolean", "description": "Whether the mesh emits self-illumination." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "name", "shape", "role", "motion", "x", "y", "z", "scaleX", "scaleY", "scaleZ", "rotY", "colorHex", "emissive", "createdAt", "updatedAt"]
+    },
+    "AgentMessage": {
+      "title": "AgentMessage",
+      "description": "An inter-agent handoff log message recorded during multi-agent game generation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "fromAgent": { "type": "string", "description": "Sender agent ID." },
+        "toAgent": { "type": "string", "description": "Recipient agent ID or all." },
+        "summary": { "type": "string", "description": "Short handoff headline." },
+        "detail": { "type": "string", "description": "Structured payload summary." },
+        "stageOrder": { "type": "integer", "description": "Chronological pipeline stage index." },
+        "status": { "type": "string", "enum": ["done", "error", "info"], "description": "Handoff result status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "fromAgent", "toAgent", "summary", "detail", "stageOrder", "status", "createdAt"]
+    },
+    "AgentConfig": {
+      "title": "AgentConfig",
+      "description": "User customization for an AI agent node in the multi-agent crew.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "agentId": { "type": "string", "enum": ["director", "world", "physics", "shader", "qa"], "description": "Agent identifier." },
+        "enabled": { "type": "boolean", "description": "Whether this agent participates in runs." },
+        "customDirective": { "type": "string", "description": "Optional custom instruction appended to the agent prompt." },
+        "connectedTo": { "type": "array", "description": "Downstream agent IDs connected to this node." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "agentId", "enabled", "customDirective", "connectedTo", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/GameProject" },
+      "description": "User's saved 3D game projects."
+    },
+    "/users/{userId}/projects/{projectId}/entities/{entityId}": {
+      "schema": { "$ref": "#/entities/SceneEntity" },
+      "description": "3D scene graph entities belonging to a project."
+    },
+    "/users/{userId}/projects/{projectId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AgentMessage" },
+      "description": "Inter-agent handoff log entries for a project."
+    },
+    "/users/{userId}/agentConfigs/{agentId}": {
+      "schema": { "$ref": "#/entities/AgentConfig" },
+      "description": "User's saved agent toggles, directives, and graph connections."
+    }
+  }
+}
